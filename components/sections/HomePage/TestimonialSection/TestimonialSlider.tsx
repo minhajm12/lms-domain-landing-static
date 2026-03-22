@@ -8,32 +8,14 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 
 import { Icons } from "@/components/layout/common/Icons";
-import { fetchData } from "@/utils/api";
-import { apiRoutes } from "@/utils/api/apiRoutes";
+import { homePageData } from "@/data/homeData";
 
 function TestimonialSlider() {
-    const [data, setData] = useState<any[]>([]);
     const swiperRef = useRef<any | null>(null);
     const [slidesPerView, setSlidesPerView] = useState(2.5);
 
-    // ✅ Fetch data client-side after mount
-    useEffect(() => {
-        const getData = async () => {
-            try {
-                const location =
-                    process.env.NEXT_PUBLIC_BACKEND_URL + apiRoutes?.getTestimonials;
-                const response = await fetchData({
-                    url: location,
-                    body: { slug: "" },
-                });
-                setData(response || []);
-            } catch (error) {
-                console.error("Error fetching data:", error);
-                setData([]);
-            }
-        };
-        getData();
-    }, []);
+    // ✅ Use static testmonials date
+    const data = homePageData.testimonials;
 
     // 🔹 Update slidesPerView dynamically based on screen width
     useEffect(() => {
@@ -114,7 +96,7 @@ function TestimonialSlider() {
 
             {showNav && (
                 <div className="flex justify-start md:mt-[20px] mt-[10px] rtl:flex-row-reverse gap-2 z-3 w-full">
-                    <button
+                    <button aria-label="Action Button"
                         onClick={goToPrev}
                         className="custm-slider-prev bg-transparent hover:bg-white rounded-[20px] size-[40px] flex items-center justify-center cursor-pointer border-none border-transparent hover:border-MainColor duration-200 transition-all"
                     >
@@ -124,7 +106,7 @@ function TestimonialSlider() {
                             className="size-[40px]"
                         />
                     </button>
-                    <button
+                    <button aria-label="Action Button"
                         onClick={goToNext}
                         className="custm-slider-next bg-transparent hover:bg-white rounded-[20px] size-[40px] flex items-center justify-center cursor-pointer border-none border-transparent hover:border-MainColor duration-200 transition-all"
                     >

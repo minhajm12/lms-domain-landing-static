@@ -11,7 +11,7 @@ function CustomerCard({ item }: any) {
             </div>
             <div className="customer-details py-[15px]">
                 <h3 className='2xl:text-[24px] font-bold md:text-[22px] text-[20px]'>{item.title}</h3>
-                <p className='md:text-[18px] text-[16px] lg:w-full md:w-[90%] w-[100%] leading-tight'>{item.subTitle}</p>
+                <p className='md:text-[18px] text-[16px] lg:w-full md:w-[90%] w-[100%] leading-tight'>{item.desc}</p>
             </div>
         </div>
     )

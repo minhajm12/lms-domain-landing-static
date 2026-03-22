@@ -18,7 +18,7 @@ function FeaturesCards({ item }: any) {
             </div>
             <div className="details flex flex-col lg:gap-2 gap-1">
                 <h3 className='font-manrope font-bold text-TextBlack lg:text-[24px] md:text-[22px] text-[20px] leading-tight'>{item.title}</h3>
-                <p className='font-inter lg:text-[18px] text-[16px] leading-tight'>{item.subTitle}</p>
+                <p className='font-inter lg:text-[18px] text-[16px] leading-tight'>{item.description}</p>
             </div>
         </div>
     )

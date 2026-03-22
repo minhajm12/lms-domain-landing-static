@@ -1,30 +1,11 @@
-
 import MainTitle from '@/components/layout/common/MainTitle'
 import React from 'react'
 import CustomerSliderSection from './CustomerSliderSection'
-import { fetchData } from '@/utils/api'
-import { apiRoutes } from '@/utils/api/apiRoutes'
+import { homePageData } from '@/data/homeData'
 
-async function CustomerSection({ data }: any) {
+function CustomerSection({ data }: any) {
 
-    const getData = async (slug: string) => {
-        try {
-            const location = process.env.BACKEND_URL + apiRoutes?.getCustomers
-            const response = await fetchData({
-                url: location,
-                body: { slug },
-
-            })
-
-
-
-            return response
-        } catch (error) {
-            return {}
-        }
-    }
-
-    const CustomerItemsData = await getData("");
+    const CustomerItemsData = homePageData.customerItems;
 
     return (
         <div className='main-padding'>

@@ -54,7 +54,7 @@ function PriceSliderDevice({ pricingPlans, isYearly }: any) {
             </Swiper>
 
             <div className="absolute top-1/2 left-0 trna flex justify-between md:mt-[20px] mt-[10px] rtl:flex-row-reverse gap-2 z-3 w-full">
-                <button
+                <button aria-label="Action Button"
                     onClick={goToPrev}
                     className="custm-slider-prev bg-white hover:bg-white rounded-[20px] size-[40px] flex items-center justify-center cursor-pointer border-none border-transparent hover:border-MainColor duration-200 transition-all -ml-[30px]"
                 >
@@ -64,7 +64,7 @@ function PriceSliderDevice({ pricingPlans, isYearly }: any) {
                         className="size-[40px]"
                     />
                 </button>
-                <button
+                <button aria-label="Action Button"
                     onClick={goToNext}
                     className="custm-slider-next bg-white hover:bg-white rounded-[20px] size-[40px] flex items-center justify-center cursor-pointer border-none border-transparent hover:border-MainColor duration-200 transition-all -mr-[30px]"
                 >

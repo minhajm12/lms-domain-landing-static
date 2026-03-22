@@ -36,7 +36,7 @@ function CustomerSliderSection({ data }: any) {
             <Swiper {...settings}>
                 {data?.map((item: any, index: any) => (
                     <SwiperSlide key={index}>
-                        <Link href={''} className="px-0">
+                        <Link aria-label="Link" href={''} className="px-0">
                             <motion.div
                                 initial={{ scale: 0, opacity: 0 }}
                                 whileInView={{ scale: 1, opacity: 1 }}

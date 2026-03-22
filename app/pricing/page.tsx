@@ -1,18 +1,18 @@
 import PricingPage from "@/components/modules/PricingPage";
-import { fetchSeo } from "@/utils/api";
+import { pricingPageData } from "@/data/pricingData";
 import { Metadata } from "next";
 import React from "react";
 
 export async function generateMetadata(): Promise<Metadata> {
 
-  const data = await fetchSeo({ slug: "pricing" });
+  const data = pricingPageData.seo;
   const { metatitle, metadescription, metakeyword, othermetatags } = data;
 
   return {
     title: metatitle || "Pricing",
     description: metadescription || "LMS Domain Learning Management",
     keywords: metakeyword || ["MCDC Corporate"],
-    other: othermetatags
+    ...(othermetatags && typeof othermetatags === 'object' ? { other: othermetatags } : {})
   };
 }
 

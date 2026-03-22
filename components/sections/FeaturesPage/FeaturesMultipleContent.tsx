@@ -1,30 +1,12 @@
 import MainTitle from '@/components/layout/common/MainTitle'
 import React from 'react'
 import MultipleContentSlider from './MultipleContentSlider'
-import { fetchData } from '@/utils/api'
-import { apiRoutes } from '@/utils/api/apiRoutes'
+import { featuresPageData } from '@/data/featuresData'
 
-async function FeaturesMultipleContent({ data }: any) {
-
-    const getData = async (slug: string) => {
-        try {
-            const location = process.env.BACKEND_URL + apiRoutes?.getFeaturesContent
-            const response = await fetchData({
-                url: location,
-                body: { slug },
-
-            })
-
-
-
-            return response
-        } catch (error) {
-            return {}
-        }
-    }
+function FeaturesMultipleContent({ data }: any) {
 
     // Fetch all section data
-    const featuresContentData = await getData("");
+    const featuresContentData = featuresPageData.multipleContent;
 
     return (
         <div className='main-padding bg-[#F3F2FA] py-[80px]'>

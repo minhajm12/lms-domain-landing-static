@@ -8,32 +8,14 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { motion } from "motion/react"
-import { fetchData } from "@/utils/api";
-import { apiRoutes } from "@/utils/api/apiRoutes";
+import { homePageData } from "@/data/homeData";
 
 
 
-function ClientsSection() {
+function ClientsSection({ sliderData }: { sliderData?: any }) {
 
-    const [data, setData] = useState<any[]>([]);
-    // ✅ Fetch data client-side after mount
-    useEffect(() => {
-        const getData = async () => {
-            try {
-                const location =
-                    process.env.NEXT_PUBLIC_BACKEND_URL + apiRoutes?.getClients;
-                const response = await fetchData({
-                    url: location,
-                    body: { slug: "" },
-                });
-                setData(response || []);
-            } catch (error) {
-                console.error("Error fetching data:", error);
-                setData([]);
-            }
-        };
-        getData();
-    }, []);
+    // ✅ Read data from static file instead of fetch
+    const data = sliderData || homePageData.clients.logos;
 
     const settings = {
         modules: [Autoplay],
@@ -50,7 +32,7 @@ function ClientsSection() {
         className: "w-full testimonial-slider",
     };
 
-    
+
 
     // const data: LogoData[] = [
     //     { img: "/assets/img/clients/Logo.svg" },
@@ -76,7 +58,7 @@ function ClientsSection() {
                             }}
                             viewport={{ once: true, amount: 0.7 }} className="img-div">
                             <img
-                                src={item?.logo}
+                                src={item?.image}
                                 alt={item?.altImage}
                                 title={item?.title}
                                 className="h-[48px] object-contain"

@@ -1,29 +1,11 @@
 import MainTitle from '@/components/layout/common/MainTitle'
 import React from 'react'
 import AdvantageScrollMain from './AdvantageScrollMain'
-import { fetchData } from '@/utils/api'
-import { apiRoutes } from '@/utils/api/apiRoutes'
+import { homePageData } from '@/data/homeData'
 
-async function AdvantageSection({ data }: any) {
+function AdvantageSection({ data }: any) {
 
-    const getData = async (slug: string) => {
-        try {
-            const location = process.env.BACKEND_URL + apiRoutes?.getFeatures
-            const response = await fetchData({
-                url: location,
-                body: { slug },
-
-            })
-
-
-
-            return response
-        } catch (error) {
-            return {}
-        }
-    }
-
-    const featuresData = await getData("");
+    const featuresData = homePageData.features.items;
 
     return (
         <div className='main-padding'>

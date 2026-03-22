@@ -69,7 +69,7 @@ function CodeValueSlider({ sliderData }: any) {
 
             {showNav && (
                 <div className="flex justify-between gap-2 z-3 w-full">
-                    <button
+                    <button aria-label="Action Button"
                         onClick={goToPrev}
                         className="custm-slider-prev bg-white hover:bg-white rounded-[20px] md:size-[40px] size-[30px] flex items-center justify-center cursor-pointer border-none border-transparent hover:border-MainColor duration-200 transition-all absolute lg:left-[20px] md:left-[-24px] left-[-10px] top-1/2 -translate-y-1/2 z-[40]"
                     >
@@ -79,7 +79,7 @@ function CodeValueSlider({ sliderData }: any) {
                             className="size-[40px]"
                         />
                     </button>
-                    <button
+                    <button aria-label="Action Button"
                         onClick={goToNext}
                         className="custm-slider-next bg-white hover:bg-white rounded-[20px] md:size-[40px] size-[30px] flex items-center justify-center cursor-pointer border-none border-transparent hover:border-MainColor duration-200 transition-all absolute lg:right-[20px] md:right-[-24px] right-[-10px] top-1/2 -translate-y-1/2 z-[40]"
                     >
@@ -94,7 +94,7 @@ function CodeValueSlider({ sliderData }: any) {
             <Swiper {...settings}>
                 {sliderData?.map((item: any, index: any) => (
                     <SwiperSlide key={index}>
-                        <Link href={item?.link || ''} className="px-0">
+                        <Link aria-label="Link" href={item?.link || ''} className="px-0">
                             <motion.div
                                 initial={{ scale: 0, opacity: 0 }}
                                 whileInView={{ scale: 1, opacity: 1 }}

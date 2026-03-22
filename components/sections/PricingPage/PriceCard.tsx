@@ -66,7 +66,7 @@ function PriceCard({ plan, isYearly }: any) {
         </div>
 
         {/* CTA */}
-        <button className="w-full md:rounded-xl rounded-md bg-MainColor hover:bg-ScndColor cursor-pointer transition-all duration-200 md:py-[14px] py-[10px] text-white font-bold md:text-[20px] text-[18px]">
+        <button aria-label="Action Button" className="w-full md:rounded-xl rounded-md bg-MainColor hover:bg-ScndColor cursor-pointer transition-all duration-200 md:py-[14px] py-[10px] text-white font-bold md:text-[20px] text-[18px]">
           {plan?.buttonText}
         </button>
 

@@ -60,7 +60,7 @@ function Header() {
                 <div className="flex flex-wrap items-center justify-between mx-4 md:py-4 py-3">
                     {/* Menu Button & Logo */}
                     <div className="flex md:flex-row flex-row-reverse md:justify-start justify-between gap-3 md:w-fit w-full">
-                        <button
+                        <button aria-label="Action Button"
                             onClick={() => setShowMenu(true)}
                             type="button"
                             className="inline-flex items-center md:p-2 md:size-10 size-7 justify-center text-sm text-gray-500 rounded-lg lg:hidden"
@@ -116,12 +116,12 @@ function Header() {
                                     }}
                                     viewport={{ once: true }}
                                 >
-                                    <a
+                                    <Link aria-label="Link"
                                         href={link.href}
                                         className="block py-2 px-0 2xl:text-[18px] text-[16px] hover:text-MainColor transition"
                                     >
                                         {link.label}
-                                    </a>
+                                    </Link>
                                 </motion.li>
                             ))}
                         </ul>
@@ -141,7 +141,7 @@ function Header() {
                                 }}
                                 viewport={{ once: true }}
                             >
-                                <Link href={btn.href} className={btn.className}>
+                                <Link aria-label="Link" href={btn.href} className={btn.className}>
                                     {btn.text}
                                 </Link>
                             </motion.div>

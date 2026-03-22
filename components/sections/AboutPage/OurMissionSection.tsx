@@ -1,45 +1,28 @@
 'use client'
 
 import NumberFlow from '@number-flow/react';
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { motion } from 'motion/react';
-import { fetchData } from '@/utils/api';
-import { apiRoutes } from '@/utils/api/apiRoutes';
+import { aboutPageData } from '@/data/aboutData';
 
 
 function OurMissionSection() {
 
-    const [data, setData] = useState<any>(null);
-    const [loading, setLoading] = useState<boolean>(true);
-    const [animated, setAnimated] = useState<boolean[]>([]);
+    const data = aboutPageData.mission;
 
-    useEffect(() => {
-        const loadData = async () => {
-            try {
-                const location = process.env.NEXT_PUBLIC_BACKEND_URL + apiRoutes?.getAllCms
-                const response = await fetchData({
-                    url: location,
-                    body: { slug: "about-mission" },
+    // Use dummy counts for formatting
+    const dummyCounts = [
+        { count: "100+", title: "Mission Completed" },
+        { count: "50", title: "Awards Won" }
+    ];
+    
+    // We mock data counts since mission structure changed
+    const dataWithCounts = {
+        ...data,
+        counts: dummyCounts
+    };
 
-                })
-
-                setData(response);
-
-                if (response?.counts?.length) {
-                    setAnimated(new Array(response.counts.length).fill(false));
-                }
-
-            } catch (error) {
-                console.error("Failed to fetch mission data:", error);
-                setData(null); // Set to null on error
-            } finally {
-                setLoading(false); // Stop loading in all cases
-            }
-        }
-
-        loadData();
-    }, []); // Empty array means this runs once when the component mounts
-
+    const [animated, setAnimated] = useState<boolean[]>(new Array(dummyCounts.length).fill(false));
 
     const splitCount = (value: string) => {
         const match = value.match(/([^\d]*)(\d+(?:\.\d+)?)([^\d]*)/);
@@ -71,9 +54,9 @@ function OurMissionSection() {
             <div className="grid lg:grid-cols-2 grid-cols-1 lg:gap-[100px] gap-[50px]">
                 <div className="col-span-1 flex flex-col justify-center gap-[10px]">
                     <h2 className='xl:text-[24px] lg:text-[20px] text-[20px] font-bold'>{data?.title}</h2>
-                    <div className='font-medium leading-relaxed 2xl:text-[18px] text-[16px]' dangerouslySetInnerHTML={{ __html: data?.content || "" }} />
+                    <div className='font-medium leading-relaxed 2xl:text-[18px] text-[16px]' dangerouslySetInnerHTML={{ __html: data?.description || "" }} />
                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-10 md:mt-5 mt-2">
-                        {data?.counts?.map((item: any, index: any) => {
+                        {dataWithCounts.counts?.map((item: any, index: any) => {
                             const { prefix, number, suffix } = splitCount(item?.count);
                             const color = bgColors[index % bgColors.length].color; // cycle through colors
                             return (
@@ -112,7 +95,7 @@ function OurMissionSection() {
 
                 <div className="col-span-1">
                     <div className="img-div lg:p-[40px] md:p-[30px] p-[15px] bg-[#D9D5F8] md:rounded-[40px] rounded-[30px]">
-                        <img src={data?.image || "assets/img/mission-img.jpg"} alt={data?.altImage} title={data?.altImage} className='lg:h-[316px] md:h-[300px] h-[200px]  w-full rounded-[20px] object-cover' />
+                        <img src={data?.image || "assets/img/mission-img.jpg"} alt={data?.title || "Mission Image"} title={data?.title || "Mission Image"} className='lg:h-[316px] md:h-[300px] h-[200px]  w-full rounded-[20px] object-cover' />
                     </div>
                 </div>
             </div>

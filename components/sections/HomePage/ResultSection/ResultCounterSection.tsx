@@ -3,31 +3,14 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import NumberFlow from '@number-flow/react';
-import { fetchData } from '@/utils/api';
-import { apiRoutes } from '@/utils/api/apiRoutes';
+import { homePageData } from '@/data/homeData';
 
 function ResultCounterSection() {
 
-    // ✅ Fetch data client-side after mount
-    const [data, setData] = useState<any>([])
-
-    useEffect(() => {
-        const getData = async () => {
-            try {
-                const location = process.env.NEXT_PUBLIC_BACKEND_URL + apiRoutes?.getResults
-                const response = await fetchData({
-                    url: location,
-                    body: { slug: "" },
-                })
-                setData(response)
-            } catch (error) {
-                console.error("Error fetching banner data:", error)
-                setData({})
-            }
-        }
-
-        getData()
-    }, [])
+    const data = homePageData.results.stats.map((stat) => ({
+        title: stat.value,
+        subTitle: stat.label
+    }));
 
     const bgColors = [
         { color: "#6C4BFF" },

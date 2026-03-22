@@ -1,34 +1,12 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import MainHeading from './MainHeading'
 import EmailSection from './EmailSection'
 import BannerGridSection from './BannerGridSection'
 import { motion } from "motion/react"
-import { fetchData } from '@/utils/api'
-import { apiRoutes } from '@/utils/api/apiRoutes'
 
 function BannerSection({ data, graphData }: any) {
-
-    // const [data, setData] = useState<any>(null)
-    // // ✅ Fetch data client-side after mount
-    // useEffect(() => {
-    //     const getData = async () => {
-    //         try {
-    //             const location = process.env.NEXT_PUBLIC_BACKEND_URL + apiRoutes?.getAllCms
-    //             const response = await fetchData({
-    //                 url: location,
-    //                 body: { slug: "home-hero" },
-    //             })
-    //             setData(response)
-    //         } catch (error) {
-    //             console.error("Error fetching banner data:", error)
-    //             setData({})
-    //         }
-    //     }
-
-    //     getData()
-    // }, [])
 
     // Track mouse position (relative to center)
     const [mousePos, setMousePos] = useState({ x: 0, y: 0 })

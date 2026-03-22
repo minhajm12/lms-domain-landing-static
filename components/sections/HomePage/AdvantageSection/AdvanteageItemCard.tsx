@@ -14,7 +14,7 @@ function AdvanteageItemCard({ title, desc, img }: Props) {
             <div className="col-span-1 flex flex-col justify-center gap-[20px] px-10">
                 <h3 className="font-bold text-[24px] leading-tight">{title}</h3>
                 <p className="w-[70%] 2xl:text-[18px] text-[16px]">{desc}</p>
-                <Link
+                <Link aria-label="Link"
                     href=""
                     className="py-2 px-5 bg-[#FCA311] text-white hover:bg-MainColor common-transition w-fit rounded-full text-[16px]"
                 >

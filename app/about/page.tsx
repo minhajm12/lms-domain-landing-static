@@ -1,19 +1,19 @@
 import AboutPage from "@/components/modules/AboutPage";
 import FeaturesPage from "@/components/modules/FeaturesPage";
-import { fetchSeo } from "@/utils/api";
+import { aboutPageData } from "@/data/aboutData";
 import { Metadata } from "next";
 import React from "react";
 
 export async function generateMetadata(): Promise<Metadata> {
 
-    const data = await fetchSeo({ slug: "about" });
+    const data = aboutPageData.seo;
     const { metatitle, metadescription, metakeyword, othermetatags } = data;
 
     return {
         title: metatitle || "LMS Domain",
         description: metadescription || "LMS Domain Learning Management",
         keywords: metakeyword || ["MCDC Corporate"],
-        other: othermetatags
+        ...(othermetatags && typeof othermetatags === 'object' ? { other: othermetatags } : {})
     };
 }
 

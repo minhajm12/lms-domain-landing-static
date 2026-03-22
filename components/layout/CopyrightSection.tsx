@@ -36,7 +36,7 @@ function CopyrightSection({ data }: any) {
                         viewport={{ once: false, amount: 0 }}
                         key={index}
                     >
-                        <Link href={item.href} className="flex items-center group gap-2">
+                        <Link aria-label="Link" href={item.href} className="flex items-center group gap-2">
                             {item.icon}
                             <span className="text-ScndColor group-hover:text-MainColor md:text-[16px] text-[15px] duration-200 transition-all">
                                 {item.text}

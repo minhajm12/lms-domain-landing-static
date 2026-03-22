@@ -1,9 +1,7 @@
 // 'use client'
 
-import { fetchData } from '@/utils/api';
-import { apiRoutes } from '@/utils/api/apiRoutes';
+import { featuresPageData } from '@/data/featuresData';
 import React from 'react'
-
 
 const iconBgColorClasses = [
     'bg-[#10B981]',
@@ -12,48 +10,9 @@ const iconBgColorClasses = [
     'bg-[#475569]'
 ];
 
-async function FeaturesDetails() {
+function FeaturesDetails() {
 
-    // const [data, setData] = useState<any>([])
-
-
-    // useEffect(() => {
-    //     const getData = async () => {
-    //         try {
-    //             const location = process.env.NEXT_PUBLIC_BACKEND_URL + apiRoutes?.getFeaturesData
-    //             const response = await fetchData({
-    //                 url: location,
-    //                 body: { slug: "" },
-    //             })
-
-    //             setData(response)
-    //         } catch (error) {
-    //             console.error("Error fetching data:", error)
-    //             setData([])
-    //         }
-    //     }
-
-    //     getData()
-    // }, [])
-
-    const getData = async (slug: string) => {
-        try {
-            const location = process.env.BACKEND_URL + apiRoutes?.getFeaturesData
-            const response = await fetchData({
-                url: location,
-                body: { slug },
-
-            })
-
-
-
-            return response
-        } catch (error) {
-            return {}
-        }
-    }
-
-    const featuresData = await getData("");
+    const featuresData = featuresPageData.featuresDetails;
 
     return (
         <div className='main-padding flex flex-col md:gap-[50px] gap-[50px]'>

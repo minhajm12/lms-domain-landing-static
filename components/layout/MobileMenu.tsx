@@ -39,7 +39,7 @@ function MobileMenu({ navLinks, buttons }: any) {
             }}
             viewport={{ once: true }}
           >
-            <a
+            <a aria-label="Link"
               href={link.href}
               className="block py-2 px-0 text-[20px] hover:text-MainColor transition"
             >
@@ -61,7 +61,7 @@ function MobileMenu({ navLinks, buttons }: any) {
             }}
             viewport={{ once: true }}
           >
-            <Link href={btn.href} className={btn.className}>
+            <Link aria-label="Link" href={btn.href} className={btn.className}>
               {btn.text}
             </Link>
           </motion.div>

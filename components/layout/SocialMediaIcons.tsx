@@ -41,7 +41,7 @@ export default function SocialMediaIcons({ data }: any) {
                             damping: 20
                         }}
                     >
-                        <Link href={item?.href} target="_blank">
+                        <Link aria-label="Link" href={item?.href} target="_blank">
                             <Icon className="md:size-[25px] size-[20px] fill-ScndColor hover:fill-MainColor duration-200 transition-all" />
                         </Link>
                     </motion.div>

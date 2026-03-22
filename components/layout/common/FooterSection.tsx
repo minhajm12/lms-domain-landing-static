@@ -44,7 +44,7 @@ function FooterSection({ addressData, contentData }: any) {
                 {/* Logo & Description */}
                 <div className="lg:col-span-4 md:col-span-5 col-span-12">
                     <div className="flex flex-col gap-6">
-                        <Link href={'/'} className="logo-div w-fit">
+                        <Link aria-label="Link" href={'/'} className="logo-div w-fit">
                             <motion.img
                                 initial={{ x: 80, opacity: 0 }}
                                 whileInView={{ x: 0, opacity: 1 }}
@@ -87,7 +87,7 @@ function FooterSection({ addressData, contentData }: any) {
                                 <ul className="flex flex-col md:gap-3 gap-1">
                                     {section?.links?.map((link, i) => (
                                         <li key={i}>
-                                            <Link
+                                            <Link aria-label="Link"
                                                 href={link.href}
                                                 className="hover:underline hover:text-MainColor transition-all duration-200 cursor-pointer lg:text-[18px] text-[16px]"
                                             >

@@ -3,34 +3,12 @@
 import React, { useEffect, useState } from 'react'
 import FeaturesCards from './FeaturesCards'
 import { motion } from "motion/react"
-import { fetchData } from '@/utils/api'
-import { apiRoutes } from '@/utils/api/apiRoutes'
+import { homePageData } from '@/data/homeData'
 
 
 function FeaturesItems() {
 
-
-    const [data, setData] = useState<any>([])
-
-    useEffect(() => {
-        const getData = async () => {
-            try {
-                const location = process.env.NEXT_PUBLIC_BACKEND_URL + apiRoutes?.getSmartTeach
-                const response = await fetchData({
-                    url: location,
-                    body: { slug: "" },
-                })
-
-                setData(response)
-            } catch (error) {
-                console.error("Error fetching data:", error)
-                setData([])
-            }
-        }
-
-        getData()
-    }, [])
-
+    const data = homePageData.teachSmarter.items;
 
     return (
         <div className="grid grid-cols-2 lg:gap-[50px] md:gap-[20px] gap-[10px]">

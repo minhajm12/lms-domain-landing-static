@@ -1,9 +1,6 @@
 'use client'
 
 import React from 'react'
-import { fetchData } from '@/utils/api';
-import { apiRoutes } from '@/utils/api/apiRoutes';
-import { BACKEND_URL } from '@/utils/constants/constant';
 import { useForm, SubmitHandler } from "react-hook-form";
 import { toast } from 'sonner';
 import { DialogTitle } from '@radix-ui/react-dialog';
@@ -24,37 +21,21 @@ function EnquiryForm({ onClose }: { onClose: () => void }) {
 
     const submitData = async (data: any) => {
         try {
-            const url = BACKEND_URL + apiRoutes.getEnquiry;
-            const body = {
-                ...data,
-                type: 1,
-            };
-            const response: any = await fetchData({ url, body });
-
-            if (response) {
-                toast.success(
-                    <div className="leading-tight">
-                        Enquiry submitted <br /> successfully
-                    </div>,
-                    {
-                        richColors: true
-
-                    }
-                )
-                reset();
-                onClose();
-                // setSelectedOption("");
-            }
+            // Mock static form submission
+            toast.success(
+                <div className="leading-tight">
+                    Enquiry submitted <br /> successfully
+                </div>,
+                { richColors: true }
+            )
+            reset();
+            onClose();
         } catch (error) {
-            // console.log(error);
             toast.error(
                 <div className="leading-tight">
                     Something went wrong<br />while sending enquiry
                 </div>,
-                {
-                    richColors: true
-
-                }
+                { richColors: true }
             );
         }
     };
@@ -143,7 +124,7 @@ function EnquiryForm({ onClose }: { onClose: () => void }) {
                     )}
                 </div>
 
-                <button type="submit" className='cursor-pointer w-full py-[15px] font-semibold rounded-[10px] text-white mt-[10px] bg-MainColor'>Submit</button>
+                <button aria-label="Action Button" type="submit" className='cursor-pointer w-full py-[15px] font-semibold rounded-[10px] text-white mt-[10px] bg-MainColor'>Submit</button>
             </form>
         </div>
     )

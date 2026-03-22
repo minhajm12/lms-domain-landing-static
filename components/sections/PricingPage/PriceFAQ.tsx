@@ -3,56 +3,11 @@ import React from 'react'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import MainTitle from '@/components/layout/common/MainTitle';
 import { motion } from "motion/react"
-import { fetchData } from '@/utils/api';
-import { apiRoutes } from '@/utils/api/apiRoutes';
+import { pricingPageData } from '@/data/pricingData';
 
-
-// const faqData = [
-//     {
-//         id: "item-1",
-//         question: "Alright, but what exactly do you do?",
-//         answer: "As a creative agency we work with you to develop solutions to address your brand needs. That includes various aspects of brand planning and strategy, marketing and design."
-//     },
-//     {
-//         id: "item-2",
-//         question: "I don’t need a brand strategist but I need help executing an upcoming campaign. Can we still work together?",
-//         answer: "Absolutely! We can jump in at any stage of the process. Whether you need a full-funnel strategy or just some help with creative execution, we’re here for you."
-//     },
-//     {
-//         id: "item-3",
-//         question: "Are your rates competitive?",
-//         answer: "We pride ourselves on offering top-tier creative work at competitive rates. Our pricing is structured to provide value, ensuring you get the best return on your investment."
-//     },
-//     {
-//         id: "item-4",
-//         question: "Why do you have a monthly project cap?",
-//         answer: "Our monthly project cap ensures that every client receives the focused attention and high-quality work they deserve. It allows us to maintain our standards and deliver exceptional results without compromise."
-//     }
-// ];
-
-
-
-async function PriceFAQ({ data }: any) {
-
-    const getData = async (slug: string) => {
-        try {
-            const location = process.env.BACKEND_URL + apiRoutes?.getFaq
-            const response = await fetchData({
-                url: location,
-                body: { slug },
-
-            })
-
-
-
-            return response
-        } catch (error) {
-            return {}
-        }
-    }
-
+function PriceFAQ({ data }: any) {
     // Fetch all section data
-    const faqData = await getData("");
+    const faqData = pricingPageData.faq.items;
 
     return (
         <div

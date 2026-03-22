@@ -125,7 +125,7 @@ function AdvantageScrollMain({ data }: any) {
                                     {item.title}
                                 </h3>
                                 <p className="main-para 2xl:text-[18px] text-[16px] lg:w-[80%] w-full">
-                                    {item.subTitle}
+                                    {item.description}
                                 </p>
                                 <div className="tags-items my-2">
                                     {item?.tags?.map((tagitem: any, tagindex: any) => (
@@ -135,7 +135,7 @@ function AdvantageScrollMain({ data }: any) {
                                         </div>
                                     ))}
                                 </div>
-                                <Link href={item?.buttonAction || 'features'} className="lg:py-2 md:py-1.5 py-1 md:px-5 px-3 bg-[#FCA311] text-white hover:bg-MainColor common-transition w-fit md:rounded-full rounded-[5px] text-[16px] font-semibold" > Learn More </Link>
+                                <Link aria-label="Link" href={item?.buttonAction || 'features'} className="lg:py-2 md:py-1.5 py-1 md:px-5 px-3 bg-[#FCA311] text-white hover:bg-MainColor common-transition w-fit md:rounded-full rounded-[5px] text-[16px] font-semibold" > Learn More </Link>
                             </div>
                         ))}
                     </div>

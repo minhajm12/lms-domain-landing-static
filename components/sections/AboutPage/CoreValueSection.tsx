@@ -1,30 +1,11 @@
 import React from 'react'
 import CodeValueSlider from './CodeValueSlider'
 import MainTitle from '@/components/layout/common/MainTitle'
-import { apiRoutes } from '@/utils/api/apiRoutes'
-import { fetchData } from '@/utils/api'
+import { aboutPageData } from '@/data/aboutData'
 
-async function CoreValueSection({ data }: any) {
+function CoreValueSection({ data }: any) {
 
-    const getData = async (slug: string) => {
-        try {
-            const location = process.env.BACKEND_URL + apiRoutes?.getAboutValues
-            const response = await fetchData({
-                url: location,
-                body: { slug },
-
-            })
-
-
-
-            return response
-        } catch (error) {
-            return {}
-        }
-    }
-
-    const sliderData = await getData("");
-
+    const sliderData = aboutPageData.coreValues.values;
 
     return (
         <div className='main-padding relative xl:py-[120px] lg:py-[80px] py-[40px] mt-[40px] bg-[#8475C910]'>
