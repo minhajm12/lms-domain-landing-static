@@ -3,6 +3,9 @@ import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import SmoothScroll from "@/components/SmoothScroll"
+import Canonical from "@/components/layout/Canonical";
+import { Toaster } from "@/components/ui/sonner";
 
 const inter = Inter({
   subsets: ['latin'],
@@ -11,7 +14,7 @@ const inter = Inter({
 
 const manrope = Manrope({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'], // Add weights you need
+  weight: ['400', '500', '600', '700', '800'], // Add weights you need
   variable: '--font-manrope', // Optional: to use as CSS variable
   display: 'swap',
 })
@@ -29,9 +32,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${manrope.variable} antialiased`}>
+      <body className={`${inter.variable} ${manrope.variable} antialiased !mr-0`}>
+        <Canonical />
         <Header />
-        {children}
+        <SmoothScroll>
+          {children}
+        </SmoothScroll>
+        <Toaster position="bottom-right" />
         <Footer />
       </body>
     </html>

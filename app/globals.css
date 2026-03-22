@@ -19,7 +19,7 @@
   --breakpoint-md: 768px;
   --breakpoint-lg: 1025px;
   --breakpoint-xl: 1371px;
-  --breakpoint-2xl: 1600px;
+  --breakpoint-2xl: 1536px;
   --breakpoint-3xl: 2100px;
 
   /* Custom Fonts */
@@ -157,6 +157,18 @@ body {
 } */
 
 
+body,
+html {
+  overflow-x: hidden;
+}
+
+body[data-scroll-locked]{
+  margin-right: 0 !important;
+}
+
+.sonner-toast {
+  width: 180px !important;   /* any width you want */
+}
 
 .custom-scrollbar {
   padding-bottom: 5px;
@@ -175,13 +187,13 @@ body {
 
 /* Handle */
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #bdbdbd;
+  background: #21C48C;
   border-radius: 10px;
 }
 
 /* Handle on hover */
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #656565;
+  background: #6C4BFF;
 }
 
 .common-transition {
@@ -199,10 +211,69 @@ input[type="number"]::-webkit-inner-spin-button {
   padding-right: 240px;
 }
 
+/* Add gap between slides */
+.testimonial-slider .slick-slide>div {
+  margin: 0 12px;
+  /* horizontal gap */
+}
+
+/* Remove overflow margin so slider aligns with container */
+.testimonial-slider .slick-list {
+  margin: 0 -12px;
+}
+
+.faq-section h3 {
+  min-width: 100% !important;
+}
+
+
+/* FEATURES PAGE DEATILS */
+.features-details-section ul {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  list-style-type: disc;
+  font-weight: 500;
+  padding-left: 20px;
+}
+
+/* MULTIPLE CONTENT LIST DETAILS */
+.multiple-content-card ul {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  list-style-type: disc;
+  font-weight: 500;
+  padding-left: 20px;
+}
+
+
+.price-slider .swiper-slide{
+  height: unset !important;
+}
+
 
 @media (max-width: 1536px) {
   .main-padding {
-    padding-left: 60px;
-    padding-right: 60px;
+    padding-left: 120px;
+    padding-right: 120px;
+  }
+}
+
+@media (max-width: 991px) {
+  .main-padding {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-padding {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .features-details-section ul {
+    gap: 10px;
   }
 }
