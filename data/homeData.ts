@@ -6,7 +6,7 @@ export const homePageData = {
     othermetatags: ""
   },
   hero: {
-    tags: ["Build", "Grow", "Scale"],
+    tags: ["Learn", "Build", "Grow", "Scale"],
     title: "Your Branded",
     subTitle: "Learning Hub Starts Here.",
     description: "Empower your students with a beautifully branded learning experience. Create, manage, and monetize your courses—all in one place.",
